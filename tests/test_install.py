@@ -38,6 +38,7 @@ class InstallTests(unittest.TestCase):
             self.assertEqual(self.run_install('--agent', agent), 0)
             self.assertEqual(len(list(self.target.glob('*/SKILL.md'))), 159)
             before = installer.file_map(self.target)
+            self.assertEqual(self.run_install('--agent', agent, '--check-stack'), 0)
             self.assertEqual(self.run_install('--agent', agent), 0)
             self.assertEqual(installer.file_map(self.target), before)
             for skill in self.target.glob('opstack-*/SKILL.md'):
@@ -140,6 +141,15 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(self.run_install('--check-library'), 0)
         self.assertEqual(installer.file_map(self.target), before)
         self.assertFalse((self.target / 'opstack-mode').exists())
+        self.assertEqual(self.run_install('--check-stack'), 1)
+        self.assertEqual(installer.file_map(self.target), before)
+
+    def test_stack_check_detects_missing_policy_without_repairing_it(self):
+        self.assertEqual(self.run_install(), 0)
+        policy = self.target / 'opstack-mode/references/pyramid.md'
+        policy.unlink()
+        self.assertEqual(self.run_install('--check-stack', '--only', 'opstack-build'), 1)
+        self.assertFalse(policy.exists())
 
     def test_domain_availability_rejects_empty_or_wrong_entrypoint(self):
         entry = self.target / 'break-ui/SKILL.md'

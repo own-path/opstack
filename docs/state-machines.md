@@ -8,6 +8,7 @@ The installer has a single synchronous lifecycle. `--only` narrows the selected 
 | Start | Failed | Missing or changed file, unsafe path, or unexpected skill payload |
 | Verified | Finished | Verification-only request; no installation writes |
 | Verified | Planned | Target is outside the source repository; bundled primary/Claude-variant sources validate |
+| Planned | Finished | Library or stack check returns a status before writes or locking. Stack checks compare all workflow files even with --only. |
 | Planned | Conflict | Any existing skill differs; no installation copies or lock writes |
 | Planned | Finished | Dry run; destination not created |
 | Planned | Locked | Destination exists and exclusive lock creation succeeds |

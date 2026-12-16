@@ -17,3 +17,5 @@ Start from a concrete caller and expected output. Read the existing types, publi
 Use one preferred design with a brief tradeoff. Explore alternatives only when they change a real product or maintenance decision. Reuse existing abstractions when they fit; avoid adding a generic framework for a single caller. Check compatibility, migrations, cancellation, and retry semantics when relevant.
 
 For lifecycle changes, read [opstack-state-review](../opstack-state-review/SKILL.md). Name the smallest behavioral proof before implementing. Settle routine technical choices from repository evidence and proceed into implementation when requested; seek a user decision only for unresolved requirements or consequential product choices. Architecture review does not grant permission to broaden the task.
+
+Follow the [inverted pyramid](../opstack-mode/references/pyramid.md) where relevant. Trace every writer and consumer of a changed contract. Prefer removing an invalid state or deriving it from one owner. Plan migration of callers and check compatibility before retiring a path.

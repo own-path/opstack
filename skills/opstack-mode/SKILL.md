@@ -14,6 +14,8 @@ Use the existing discovery/router skills for their actual domains, then route to
 
 Start with the requested outcome and the smallest observable acceptance criterion. Keep the user's objective across follow-up turns. For trivial edits, work directly and verify proportionately; do not turn them into a planning ceremony.
 
+Apply Poteto’s inverted pyramid to recurring errors and non-trivial changes. Prefer codebase improvements, then static analysis and automated checks, then concise prose, then human judgment for unresolved decisions. Preserve required reviews and approvals. Read the [pyramid guide](references/pyramid.md) when deciding how to prevent recurrence.
+
 ## Choose the path
 
 Read applicable repository instructions and inspect the working tree before changing code. Preserve unrelated work. This stack is built on the bundled 146 domain skills. First use the [domain routing index](references/domain-routing.md) to select the actual domain skills needed for the task, and read their SKILL.md and required references. Then choose the opstack coordination steps below. These workflows organize the domain skills; they do not replace them.
@@ -25,6 +27,7 @@ Read only the sibling workflows needed for this task:
 | Independent discovery, implementation slices, or review lenses | [opstack-swarm](../opstack-swarm/SKILL.md) |
 | Unfamiliar repository or subsystem | [opstack-discover](../opstack-discover/SKILL.md) |
 | Cross-module feature or structural decision | [opstack-architect](../opstack-architect/SKILL.md), then [opstack-build](../opstack-build/SKILL.md) |
+| Shared API migration, performance diagnosis, prompt evaluation, or session handoff | Relevant section of [focused playbooks](references/playbooks.md) |
 | Reproducible defect | [opstack-debug](../opstack-debug/SKILL.md) |
 | Diff review | [opstack-review](../opstack-review/SKILL.md) |
 | Lifecycle, concurrency, locks, persistence | [opstack-state-review](../opstack-state-review/SKILL.md) |

@@ -32,7 +32,7 @@ git clone https://github.com/own-path/opstack.git
 cd opstack
 python3 scripts/install.py --agent copilot --require-library --dry-run
 python3 scripts/install.py --agent copilot --require-library
-python3 scripts/install.py --agent copilot --check-library
+python3 scripts/install.py --agent copilot --check-stack
 ```
 
 Expected result: **159 installed skills**, and **146/146 domain skills available**. On Windows use `py -3` instead of `python3`. The availability check validates basic entrypoint names/frontmatter and rejects symlinked entrypoints; it does not prove that a model has loaded the skills or that every external integration works.
@@ -57,12 +57,19 @@ The installer skips identical skills and stops before copying if a selected exis
 Open this cloned repo in your agent and paste:
 
 ```text
-Set up opstack from this repository as my default personal coding stack. Install the bundled 146 domain skills and 13 opstack workflows for this client, run --check-library, and preserve existing customizations and company/repository rules. Register instructions/opstack.instructions.md at personal scope. Use the relevant bundled domain skills for each task and pass them explicitly to swarm workers. Keep planning, architecture, integration, and verification on the strong main model; select capable smaller, cheaper workers available in this developer environment, with no silent expensive fallback. Verify skill discovery and default activation in a fresh chat where possible.
+Set up opstack from this repository as my default personal coding stack. Install the bundled 146 domain skills and 13 opstack workflows for this client, run --check-stack, and preserve existing customizations and company/repository rules. Register instructions/opstack.instructions.md at personal scope. Use the relevant bundled domain skills for each task and pass them explicitly to swarm workers. Keep planning, architecture, integration, and verification on the strong main model; select capable smaller, cheaper workers available in this developer environment, with no silent expensive fallback. Verify skill discovery and default activation in a fresh chat where possible.
 ```
 
 [Copy the default prompt](DEFAULT-PROMPT.md) · [Personal instruction template](instructions/opstack.instructions.md)
 
 Installing skills and activating default instructions are separate steps. Register the template at personal user scope using your client’s supported instructions or user-rules mechanism, preserving existing guidance. For VS Code use **Chat: Open Customizations → Instructions → + next to User**. If personal defaults are unsupported, attach the template to the chat and invoke `opstack-mode` explicitly. Local settings do not automatically configure cloud/remote agents.
+
+## Poteto’s inverted pyramid
+
+**Codebase → static analysis and automated checks → prose → human review.**
+Fix the design where possible, prove the behavior, and reserve written guidance and human judgment for what remains. Required approvals still apply. See the [decision guide and example](skills/opstack-mode/references/pyramid.md).
+
+Run `--check-stack` after a copied installation. It checks all 146 domain entrypoints and compares all 13 workflow folders against this release, including supporting references. Local workflow customizations will show as differences. The older `--check-library` tests domain entrypoints only. Both are read-only. Verify default activation separately in a new chat.
 
 ## How opstack uses your skills
 
