@@ -53,3 +53,5 @@ If a worker fails, times out, or loses ownership, stop it or confirm it has stop
 Use the [task lifecycle](references/lifecycle.md). If native delegation is unavailable, execute the same dependency-ordered plan sequentially and label it honestly. Shell background jobs are not model workers.
 
 Finish with verified outcomes, actual model selections (or their verification limits), relevant domain skills used, task statuses, checks run, and remaining work. Swarm authorization does not add permission to publish, merge, message others, or change accounts.
+
+Follow the [inverted pyramid](../opstack-mode/references/pyramid.md) where relevant. Before dispatch, check whether a deterministic tool can do the repetitive work. Send the applicable prevention rule and proof to each worker and verify both on integration.

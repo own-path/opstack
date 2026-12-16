@@ -82,10 +82,12 @@ def main(argv=None):
     parser.add_argument('--agent', choices=TARGETS, default='copilot')
     parser.add_argument('--target', type=Path, help='Override the personal skill destination')
     parser.add_argument('--only', nargs='+', metavar='SKILL', help='Install selected names only, preserving other installed skills')
-    parser.add_argument('--check-library', action='store_true', help='Check whether all 146 domain skills are installed; no writes')
+    checks = parser.add_mutually_exclusive_group()
+    checks.add_argument('--check-stack', action='store_true', help='Check domain entrypoints and bundled workflow files without writing')
+    checks.add_argument('--check-library', action='store_true', help='Check whether all 146 domain skills are installed; no writes')
     parser.add_argument('--require-library', action='store_true', help='Refuse setup unless all 146 domain skills will be available')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--verify', action='store_true', help='Check collection only; do not install')
+    checks.add_argument('--verify', action='store_true', help='Check collection only; do not install')
     args = parser.parse_args(argv)
     verify_collection()
     if args.verify:
@@ -103,19 +105,30 @@ def main(argv=None):
                     else (source, name) for source, name in selected]
     catalog = json.loads((ROOT / 'skills/opstack-swarm/references/library-catalog.json').read_text())
     required = {row['installed_name'] for row in catalog['skills']}
+    workflows = [(src, name) for src, name in selected if name.startswith('opstack-')]
     if args.only:
         unknown = set(args.only) - {name for _, name in selected}
         if unknown:
             raise ValueError('Unknown selected skills: ' + ', '.join(sorted(unknown)))
         selected = [(source, name) for source, name in selected if name in args.only]
     available = {name for name in required if domain_skill_available(target, name)}
-    if args.check_library:
+    if args.check_library or args.check_stack:
         missing = required - available
         print('Domain library: {}/{} installed.'.format(len(available), len(required)))
         if missing:
             print('Missing: ' + ', '.join(sorted(missing)))
-            return 1
-        return 0
+        if args.check_stack:
+            mismatches = []
+            for source, name in workflows:
+                folder = target / name
+                if folder.is_symlink() or not folder.is_dir() or file_map(folder) != file_map(source):
+                    mismatches.append(name)
+            print('Workflows: {}/{} match this release.'.format(len(workflows) - len(mismatches), len(workflows)))
+            if mismatches:
+                print('Missing or different: ' + ', '.join(mismatches))
+            print('Client discovery and default activation must be checked separately.')
+            missing.update(mismatches)
+        return int(bool(missing))
     if args.require_library:
         missing = required - available - {name for _, name in selected}
         if missing:

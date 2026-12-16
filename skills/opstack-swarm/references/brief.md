@@ -13,6 +13,7 @@ Dependencies already verified by parent:
 Relevant repository instructions:
 Domain skills to read and their accessible paths:
 Explicit native worker model and allowed tier:
+Invariant and preferred prevention point (include applicable pyramid guidance inline):
 Checks to run and observable evidence required:
 Constraints: no subdelegation, no unrequested commits/pushes/external actions
 Return: task ID + attempt, actual model metadata if exposed, changed paths and

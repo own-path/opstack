@@ -17,3 +17,5 @@ Read applicable instructions, current working-tree changes, and the relevant cal
 For refactors, identify the behavior that must remain equivalent and check representative callers. For new behavior, cover the important success and failure paths. A simple reversible text or style change needs proportionate inspection, not tests that just mirror its source.
 
 Use [opstack-debug](../opstack-debug/SKILL.md) for defects, [opstack-ui-review](../opstack-ui-review/SKILL.md) for UI, and [opstack-state-review](../opstack-state-review/SKILL.md) for affected lifecycle transitions. Run [opstack-verify](../opstack-verify/SKILL.md), inspect the final diff, and fix confirmed regressions introduced by the change. Report checks with their actual outcomes. Do not add a deployment or merge step unless the user's request includes it.
+
+Follow the [inverted pyramid](../opstack-mode/references/pyramid.md) where relevant. Remove bypasses within scope and enforce the invariant at its owner. For repeated edits, prefer a rerunnable transformation and verify a second pass is clean.
