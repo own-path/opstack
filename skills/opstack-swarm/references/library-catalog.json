@@ -1,5 +1,5 @@
 {
-  "count": 146,
+  "count": 147,
   "skills": [
     {
       "name": "emil-design-eng",
@@ -730,6 +730,11 @@
       "name": "artifact-template-three-statement-forecast",
       "installed_name": "artifact-template-three-statement-forecast",
       "group": "07-artifact-templates"
+    },
+    {
+      "name": "security-audit",
+      "installed_name": "security-audit",
+      "group": "02-code-review-development-discovery-tooling"
     }
   ]
 }

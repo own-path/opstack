@@ -1,27 +1,27 @@
 # opstack
 
-**Daryl’s 146 selected skills, organized into a native coding stack.**
+**Daryl’s 147 selected skills, organized into a native coding stack.**
 
 The actual skill folders, scripts, references, templates, and assets are in this repository under [`skills/`](skills/). A normal clone contains the full library. No separate ZIP, private archive, or import step is required.
 
-The **146 domain skills are the foundation**. Thirteen opstack workflows provide planning, native multi-agent coordination, review, and verification around them: **159 primary skills installed by default**. Workers receive the domain skills relevant to their assigned task; the workflow layer does not replace those skills.
+The **147 domain skills are the foundation**. Thirteen opstack workflows provide planning, native multi-agent coordination, review, and verification around them: **160 primary skills installed by default**. Workers receive the domain skills relevant to their assigned task; the workflow layer does not replace those skills.
 
-## Where the 146 skills are
+## Where the 147 skills are
 
 [Browse the complete grouped list](library/README.md) · [Workflow foundations](library/workflow-foundations.json) · [Source/provenance records](library/provenance.json) · [Domain routing index](skills/opstack-mode/references/domain-routing.md)
 
 | Selected group | Count | Examples bundled in this repo |
 | --- | ---: | --- |
 | UI design, implementation, reviews | 21 | `emil-design-eng`, `break-ui`, `mobile-native`, `review-animations` |
-| Code review, development, discovery, tooling | 13 | `review-agent`, `write-swift`, `eval-engineering`, `find-skills` |
+| Code review, development, discovery, tooling | 14 | `review-agent`, `write-swift`, `eval-engineering`, `find-skills`, `security-audit` |
 | AI application development | 22 | `ecosystem-primer`, `langchain-rag`, `langgraph-fundamentals`, `langsmith-evaluator` |
 | Databricks development, data, operations | 38 | `databricks-core`, `databricks-apps`, `databricks-jobs`, `databricks-unity-catalog` |
 | Visual assets, programmatic animation | 8 | `imagegen`, `canvas-design`, `manim-composer`, `visualize` |
 | Documents and workspace tools | 24 | `documents`, `pdf`, `google-docs`, `spreadsheets` |
 | Artifact templates | 20 | `artifact-template-system-design`, `artifact-template-project-tracker` |
-| **Selected domain skills** | **146** | **Real folders and supporting files under `skills/`** |
+| **Selected domain skills** | **147** | **Real folders and supporting files under `skills/`** |
 
-Skill folders are flat so sibling references resolve after installation. The grouped list retains your seven categories. Two alternate Claude versions of `pdf` and `skill-creator` are preserved under [`variants/claude/`](variants/claude/); the Python installer selects those for Claude, keeping the primary installed count at 159.
+Skill folders are flat so sibling references resolve after installation. The grouped list retains your seven categories. Two alternate Claude versions of `pdf` and `skill-creator` are preserved under [`variants/claude/`](variants/claude/); the Python installer selects those for Claude, keeping the primary installed count at 160.
 
 ## Install the full stack
 
@@ -35,7 +35,7 @@ python3 scripts/install.py --agent copilot --require-library
 python3 scripts/install.py --agent copilot --check-stack
 ```
 
-Expected result: **159 installed skills**, and **146/146 domain skills available**. On Windows use `py -3` instead of `python3`. The availability check validates basic entrypoint names/frontmatter and rejects symlinked entrypoints; it does not prove that a model has loaded the skills or that every external integration works.
+Expected result: **160 installed skills**, and **147/147 domain skills available**. On Windows use `py -3` instead of `python3`. The availability check validates basic entrypoint names/frontmatter and rejects symlinked entrypoints; it does not prove that a model has loaded the skills or that every external integration works.
 
 | Client | Installer argument | Default user-level destination |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ The installer skips identical skills and stops before copying if a selected exis
 Open this cloned repo in your agent and paste:
 
 ```text
-Set up opstack from this repository as my default personal coding stack. Install the bundled 146 domain skills and 13 opstack workflows for this client, run --check-stack, and preserve existing customizations and company/repository rules. Register instructions/opstack.instructions.md at personal scope. Use the relevant bundled domain skills for each task and pass them explicitly to swarm workers. Keep planning, architecture, integration, and verification on the strong main model; select capable smaller, cheaper workers available in this developer environment, with no silent expensive fallback. Verify skill discovery and default activation in a fresh chat where possible.
+Set up opstack from this repository as my default personal coding stack. Install the bundled 147 domain skills and 13 opstack workflows for this client, run --check-stack, and preserve existing customizations and company/repository rules. Register instructions/opstack.instructions.md at personal scope. Use the relevant bundled domain skills for each task and pass them explicitly to swarm workers. Keep planning, architecture, integration, and verification on the strong main model; select capable smaller, cheaper workers available in this developer environment, with no silent expensive fallback. Verify skill discovery and default activation in a fresh chat where possible.
 ```
 
 [Copy the default prompt](DEFAULT-PROMPT.md) · [Personal instruction template](instructions/opstack.instructions.md)
@@ -69,7 +69,7 @@ Installing skills and activating default instructions are separate steps. Regist
 **Codebase → static analysis and automated checks → prose → human review.**
 Fix the design where possible, prove the behavior, and reserve written guidance and human judgment for what remains. Required approvals still apply. See the [decision guide and example](skills/opstack-mode/references/pyramid.md).
 
-Run `--check-stack` after a copied installation. It checks all 146 domain entrypoints and compares all 13 workflow folders against this release, including supporting references. Local workflow customizations will show as differences. The older `--check-library` tests domain entrypoints only. Both are read-only. Verify default activation separately in a new chat.
+Run `--check-stack` after a copied installation. It checks all 147 domain entrypoints and compares all 13 workflow folders against this release, including supporting references. Local workflow customizations will show as differences. The older `--check-library` tests domain entrypoints only. Both are read-only. Verify default activation separately in a new chat.
 
 ## How opstack uses your skills
 
@@ -82,7 +82,7 @@ The main agent reads the [domain routing index](skills/opstack-mode/references/d
 - Databricks work uses the applicable core and domain skills.
 - A swarm worker receives exact domain skill names and accessible paths/instructions in its bounded brief.
 
-Only relevant skills are loaded for a task; all 146 do not enter every worker’s context. Some bundled skills require provider-specific tools, applications, or accounts. The agent must report unavailable capabilities and use a supported approach where possible; copying instructions does not create those integrations.
+Only relevant skills are loaded for a task; all 147 do not enter every worker’s context. Some bundled skills require provider-specific tools, applications, or accounts. The agent must report unavailable capabilities and use a supported approach where possible; copying instructions does not create those integrations.
 
 ## Native swarm
 
@@ -125,7 +125,7 @@ Claude Code:
 /plugin install opstack@opstack
 ```
 
-Native Claude commands are namespaced, for example `/opstack:opstack-mode`. Native plugins discover the 159 primary skill folders; the Python Claude installer additionally selects the two bundled Claude-specific alternates. Use either native plugins or copied personal skills in a client to avoid duplicate discovery. Codex plugin metadata is included; the documented Codex setup path is the Python installer.
+Native Claude commands are namespaced, for example `/opstack:opstack-mode`. Native plugins discover the 160 primary skill folders; the Python Claude installer additionally selects the two bundled Claude-specific alternates. Use either native plugins or copied personal skills in a client to avoid duplicate discovery. Codex plugin metadata is included; the documented Codex setup path is the Python installer.
 
 ## Verify and maintain
 
@@ -134,6 +134,6 @@ python3 scripts/install.py --verify
 python3 -m unittest discover -s tests -v
 ```
 
-After intentional changes regenerate `integrity.json` with `python3 scripts/refresh_integrity.py`. Keep the 146 domain folders and their supporting files intact; preserve source records and notices. Root MIT licensing applies to original opstack content; bundled third-party skills retain their original terms. Databricks license/notice files ship with its skills.
+After intentional changes regenerate `integrity.json` with `python3 scripts/refresh_integrity.py`. Keep the 147 domain folders and their supporting files intact; preserve source records and notices. Root MIT licensing applies to original opstack content; bundled third-party skills retain their original terms. Databricks license/notice files ship with its skills.
 
 Tests use temporary targets. Package/installer tests and native plugin validation do not certify every model’s behavior or every external service. See [state-machine notes](docs/state-machines.md) and [behavioral evaluation cases](docs/evaluation.md).

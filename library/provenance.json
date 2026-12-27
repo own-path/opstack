@@ -1,5 +1,5 @@
 {
-  "domain_skills": 146,
+  "domain_skills": 147,
   "opstack_workflows": 13,
   "alternate_versions": 2,
   "skills": [
@@ -1629,6 +1629,17 @@
       "source": "Installed Codex skill/plugin",
       "source_commit": null,
       "original_skill_sha256": "74f4a5cccec0107b861548b157e04c51d9b58ec13a990c86394b4c529b8ecf41",
+      "frontmatter_name_normalized": false
+    },
+    {
+      "name": "security-audit",
+      "original_name": "security-audit",
+      "group": "02-code-review-development-discovery-tooling",
+      "path": "skills/security-audit",
+      "variant": false,
+      "source": "https://github.com/cloudflare/security-audit-skill.git",
+      "source_commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "original_skill_sha256": "aaa50f472a339eb6ee810d9f7e6fb695f93c0c33bb426b816e2de62dc1445165",
       "frontmatter_name_normalized": false
     }
   ]

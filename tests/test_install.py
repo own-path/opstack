@@ -36,7 +36,7 @@ class InstallTests(unittest.TestCase):
         for agent in installer.TARGETS:
             self.target = self.base / agent
             self.assertEqual(self.run_install('--agent', agent), 0)
-            self.assertEqual(len(list(self.target.glob('*/SKILL.md'))), 159)
+            self.assertEqual(len(list(self.target.glob('*/SKILL.md'))), 160)
             before = installer.file_map(self.target)
             self.assertEqual(self.run_install('--agent', agent, '--check-stack'), 0)
             self.assertEqual(self.run_install('--agent', agent), 0)
@@ -66,7 +66,7 @@ class InstallTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'outside this repository'):
             installer.main(['--target', str(ROOT / 'bad'), '--dry-run'])
 
-    def test_default_install_contains_the_actual_146_domain_skills(self):
+    def test_default_install_contains_the_actual_147_domain_skills(self):
         self.assertEqual(self.run_install('--require-library'), 0)
         self.assertEqual(self.run_install('--check-library'), 0)
         self.assertTrue((self.target / 'break-ui/SKILL.md').is_file())
@@ -132,7 +132,7 @@ class InstallTests(unittest.TestCase):
 
     def test_check_library_reports_all_catalog_skills_without_installing_core(self):
         catalog = json.loads((ROOT / 'skills/opstack-swarm/references/library-catalog.json').read_text())
-        self.assertEqual(len(catalog['skills']), 146)
+        self.assertEqual(len(catalog['skills']), 147)
         for row in catalog['skills']:
             p = self.target / row['installed_name'] / 'SKILL.md'
             p.parent.mkdir(parents=True)
@@ -179,8 +179,8 @@ class InstallTests(unittest.TestCase):
             for name in row['based_on']:
                 self.assertIn(name, selected)
                 self.assertTrue((ROOT / 'skills' / name / 'SKILL.md').is_file())
-        self.assertEqual(len(selected), 146)
-        self.assertEqual(len(list((ROOT / 'skills').glob('*/SKILL.md'))), 159)
+        self.assertEqual(len(selected), 147)
+        self.assertEqual(len(list((ROOT / 'skills').glob('*/SKILL.md'))), 160)
 
     def test_manifests_and_names(self):
         for client in ['cursor', 'claude', 'codex']:

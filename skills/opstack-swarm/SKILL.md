@@ -1,6 +1,6 @@
 ---
 name: opstack-swarm
-description: Run opstack's native multi-agent workflow for independent discovery, implementation slices, or review lenses. A strong main model owns planning and verification; smaller, cheaper workers available in the developer’s environment execute bounded tasks using the relevant installed skills from Daryl's 146-skill library.
+description: Run opstack's native multi-agent workflow for independent discovery, implementation slices, or review lenses. A strong main model owns planning and verification; smaller, cheaper workers available in the developer’s environment execute bounded tasks using the relevant installed skills from Daryl's 147-skill library.
 ---
 
 # Native opstack swarm
@@ -24,9 +24,9 @@ Start with up to 3 active workers, bounded by the client's available capacity an
 
 ## Attach the domain library
 
-The [catalog](references/library-catalog.json) indexes the 146 bundled skills across UI (21), coding/tooling (13), AI (22), Databricks (38), visuals (8), documents (24), and templates (20). All 146 are bundled as sibling folders in this repository and installed by default with opstack. Identify which are actually discovered or exposed by the active client. A catalog entry alone is not an installed capability. Full-stack setup must check all 146; explicitly report missing skills and unavailable integrations.
+The [catalog](references/library-catalog.json) indexes the 147 bundled skills across UI (21), coding/tooling (14), AI (22), Databricks (38), visuals (8), documents (24), and templates (20). All 147 are bundled as sibling folders in this repository and installed by default with opstack. Identify which are actually discovered or exposed by the active client. A catalog entry alone is not an installed capability. Full-stack setup must check all 147; explicitly report missing skills and unavailable integrations.
 
-Choose only the relevant domain skills per task and give each worker their exact names, accessible SKILL.md paths or provided instructions, and required supporting references. Do not assume a worker inherits the parent's loaded skills or conversation. A UI task may use break-ui and mobile-native; a Swift task write-swift; an AI task ecosystem-primer plus the appropriate framework skill; a Databricks task its relevant core and domain skills. Do not load all 146 into every worker or substitute copied instructions for missing service tools.
+Choose only the relevant domain skills per task and give each worker their exact names, accessible SKILL.md paths or provided instructions, and required supporting references. Do not assume a worker inherits the parent's loaded skills or conversation. A UI task may use break-ui and mobile-native; a Swift task write-swift; an AI task ecosystem-primer plus the appropriate framework skill; a Databricks task its relevant core and domain skill; a security task may use security-audit. Do not load all 147 into every worker or substitute copied instructions for missing service tools.
 
 If a partial or old installation is missing skills, say which relevant skills are missing. Continue with the self-contained opstack workflows when useful and label that as core-only execution; do not claim it used the full stack. Model tiers and task permissions apply even if an imported skill recommends a different model or nested agents.
 
