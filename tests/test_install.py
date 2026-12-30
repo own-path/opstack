@@ -36,7 +36,7 @@ class InstallTests(unittest.TestCase):
         for agent in installer.TARGETS:
             self.target = self.base / agent
             self.assertEqual(self.run_install('--agent', agent), 0)
-            self.assertEqual(len(list(self.target.glob('*/SKILL.md'))), 159)
+            self.assertEqual(len(list(self.target.glob('*/SKILL.md'))), 160)
             before = installer.file_map(self.target)
             self.assertEqual(self.run_install('--agent', agent, '--check-stack'), 0)
             self.assertEqual(self.run_install('--agent', agent), 0)
@@ -66,14 +66,42 @@ class InstallTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'outside this repository'):
             installer.main(['--target', str(ROOT / 'bad'), '--dry-run'])
 
-    def test_default_install_contains_the_actual_146_domain_skills(self):
+    def test_default_install_contains_the_actual_147_domain_skills(self):
         self.assertEqual(self.run_install('--require-library'), 0)
         self.assertEqual(self.run_install('--check-library'), 0)
         self.assertTrue((self.target / 'break-ui/SKILL.md').is_file())
         self.assertTrue((self.target / 'databricks-core/SKILL.md').is_file())
+        self.assertTrue((self.target / 'content-distribution/SKILL.md').is_file())
+        for ref in ('ranking-evidence.md', 'measurement.md'):
+            relative = Path('content-distribution/references') / ref
+            self.assertEqual((self.target / relative).read_bytes(), (ROOT / 'skills' / relative).read_bytes())
         self.assertTrue((self.target / 'opstack-mode/references/domain-routing.md').is_file())
         source = ROOT / 'skills/break-ui/SKILL.md'
         self.assertEqual((self.target / 'break-ui/SKILL.md').read_bytes(), source.read_bytes())
+
+    def test_content_distribution_targeted_install_preserves_existing_skills(self):
+        custom = self.target / 'custom' / 'SKILL.md'
+        custom.parent.mkdir(parents=True)
+        custom.write_text('keep me')
+        self.assertEqual(self.run_install('--only', 'content-distribution'), 0)
+        self.assertEqual(custom.read_text(), 'keep me')
+        self.assertEqual(installer.file_map(self.target / 'content-distribution'),
+                         installer.file_map(ROOT / 'skills/content-distribution'))
+        self.assertEqual(len(list(self.target.glob('*/SKILL.md'))), 2)
+
+    def test_content_distribution_is_routed_and_cataloged(self):
+        catalog = json.loads((ROOT / 'skills/opstack-swarm/references/library-catalog.json').read_text())
+        provenance = json.loads((ROOT / 'library/provenance.json').read_text())
+        self.assertEqual(catalog['count'], len(catalog['skills']))
+        self.assertEqual(provenance['domain_skills'], catalog['count'])
+        entry = next(row for row in provenance['skills'] if row['name'] == 'content-distribution')
+        skill = ROOT / entry['path'] / 'SKILL.md'
+        self.assertEqual(installer.digest(skill), entry['original_skill_sha256'])
+        for path, relative in [('library/README.md', '../skills/content-distribution/SKILL.md'),
+                               ('skills/opstack-mode/references/domain-routing.md', '../../content-distribution/SKILL.md')]:
+            document = ROOT / path
+            self.assertIn(relative, document.read_text())
+            self.assertEqual((document.parent / relative).resolve(), skill.resolve())
 
     def test_claude_uses_bundled_alternate_versions(self):
         self.assertEqual(self.run_install('--agent', 'claude'), 0)
@@ -132,7 +160,7 @@ class InstallTests(unittest.TestCase):
 
     def test_check_library_reports_all_catalog_skills_without_installing_core(self):
         catalog = json.loads((ROOT / 'skills/opstack-swarm/references/library-catalog.json').read_text())
-        self.assertEqual(len(catalog['skills']), 146)
+        self.assertEqual(len(catalog['skills']), 147)
         for row in catalog['skills']:
             p = self.target / row['installed_name'] / 'SKILL.md'
             p.parent.mkdir(parents=True)
@@ -179,8 +207,8 @@ class InstallTests(unittest.TestCase):
             for name in row['based_on']:
                 self.assertIn(name, selected)
                 self.assertTrue((ROOT / 'skills' / name / 'SKILL.md').is_file())
-        self.assertEqual(len(selected), 146)
-        self.assertEqual(len(list((ROOT / 'skills').glob('*/SKILL.md'))), 159)
+        self.assertEqual(len(selected), 147)
+        self.assertEqual(len(list((ROOT / 'skills').glob('*/SKILL.md'))), 160)
 
     def test_manifests_and_names(self):
         for client in ['cursor', 'claude', 'codex']:

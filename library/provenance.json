@@ -1,5 +1,5 @@
 {
-  "domain_skills": 146,
+  "domain_skills": 147,
   "opstack_workflows": 13,
   "alternate_versions": 2,
   "skills": [
@@ -1629,6 +1629,17 @@
       "source": "Installed Codex skill/plugin",
       "source_commit": null,
       "original_skill_sha256": "74f4a5cccec0107b861548b157e04c51d9b58ec13a990c86394b4c529b8ecf41",
+      "frontmatter_name_normalized": false
+    },
+    {
+      "name": "content-distribution",
+      "original_name": "content-distribution",
+      "group": "08-content-distribution",
+      "path": "skills/content-distribution",
+      "variant": false,
+      "source": "Original opstack skill; editorial inspiration: https://x.com/kiriakoscls4/status/2138013040142418259; primary platform references in skill.",
+      "source_commit": null,
+      "original_skill_sha256": "4515b68581cff0005d109d63d4679e9e4be6a905e6994b198652a45114562ada",
       "frontmatter_name_normalized": false
     }
   ]
