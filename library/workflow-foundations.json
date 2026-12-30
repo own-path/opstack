@@ -8,7 +8,7 @@
         "ecosystem-primer",
         "ask-emil"
       ],
-      "adaptation": "Use the existing discovery/router skills for their actual domains, then route to the relevant selected skill rather than substituting a generic recipe. The complete routing index covers all 146."
+      "adaptation": "Use the existing discovery/router skills for their actual domains, then route to the relevant selected skill rather than substituting a generic recipe. The complete routing index covers all 147."
     },
     {
       "workflow": "opstack-discover",

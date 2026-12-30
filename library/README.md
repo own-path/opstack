@@ -1,6 +1,6 @@
-# The 146 skills in opstack
+# The 147 skills in opstack
 
-These are the selected domain skills, bundled as real folders under skills/ with their supporting files. The 13 opstack workflow skills route work into this library; they are not a replacement for it. Native plugins and the default installer discover all 159 primary skills.
+These are the selected domain skills, bundled as real folders under skills/ with their supporting files. The 13 opstack workflow skills route work into this library; they are not a replacement for it. Native plugins and the default installer discover all 160 primary skills.
 
 Two Claude-specific alternate versions are stored under variants/claude; the Python installer selects them for Claude. Original third-party files retain their own terms; the root MIT license covers original opstack content. Databricks license/notice files are included with its skills. See provenance.json for source records and normalized metadata.
 
@@ -170,3 +170,7 @@ Two Claude-specific alternate versions are stored under variants/claude; the Pyt
 - [artifact-template-system-design](../skills/artifact-template-system-design/SKILL.md)
 - [artifact-template-team-alignment](../skills/artifact-template-team-alignment/SKILL.md)
 - [artifact-template-three-statement-forecast](../skills/artifact-template-three-statement-forecast/SKILL.md)
+
+## 08-content-distribution (1)
+
+- [content-distribution](../skills/content-distribution/SKILL.md)

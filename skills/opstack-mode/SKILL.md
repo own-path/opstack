@@ -9,7 +9,7 @@ description: "Run Daryl's default engineering workflow for non-trivial coding ta
 
 [find-skills](../find-skills/SKILL.md), [ecosystem-primer](../ecosystem-primer/SKILL.md), [ask-emil](../ask-emil/SKILL.md)
 
-Use the existing discovery/router skills for their actual domains, then route to the relevant selected skill rather than substituting a generic recipe. The complete routing index covers all 146. Read only the sources applicable to the current task and preserve their scope and requirements.
+Use the existing discovery/router skills for their actual domains, then route to the relevant selected skill rather than substituting a generic recipe. The complete routing index covers all 147. Read only the sources applicable to the current task and preserve their scope and requirements.
 
 
 Start with the requested outcome and the smallest observable acceptance criterion. Keep the user's objective across follow-up turns. For trivial edits, work directly and verify proportionately; do not turn them into a planning ceremony.
@@ -18,7 +18,7 @@ Apply Poteto’s inverted pyramid to recurring errors and non-trivial changes. P
 
 ## Choose the path
 
-Read applicable repository instructions and inspect the working tree before changing code. Preserve unrelated work. This stack is built on the bundled 146 domain skills. First use the [domain routing index](references/domain-routing.md) to select the actual domain skills needed for the task, and read their SKILL.md and required references. Then choose the opstack coordination steps below. These workflows organize the domain skills; they do not replace them.
+Read applicable repository instructions and inspect the working tree before changing code. Preserve unrelated work. This stack is built on the bundled 147 domain skills. First use the [domain routing index](references/domain-routing.md) to select the actual domain skills needed for the task, and read their SKILL.md and required references. Then choose the opstack coordination steps below. These workflows organize the domain skills; they do not replace them.
 
 Read only the sibling workflows needed for this task:
 
@@ -32,6 +32,7 @@ Read only the sibling workflows needed for this task:
 | Diff review | [opstack-review](../opstack-review/SKILL.md) |
 | Lifecycle, concurrency, locks, persistence | [opstack-state-review](../opstack-state-review/SKILL.md) |
 | Interface work | [opstack-ui-review](../opstack-ui-review/SKILL.md) alongside implementation |
+| Organic content planning, visual field guides or post analytics | [content-distribution](../content-distribution/SKILL.md) |
 | Check changed behavior | [opstack-verify](../opstack-verify/SKILL.md) |
 | Capture an explicit correction | [opstack-learn](../opstack-learn/SKILL.md) |
 
